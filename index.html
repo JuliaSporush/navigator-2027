@@ -79,6 +79,24 @@ button,input,textarea{font:inherit}
 @media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
 .q{font:italic 500 24px/1.4 Lora,serif;text-align:center;color:var(--bo);margin:34px auto;max-width:28em}
 .note{font-size:14px;color:var(--soft)}
+.scen,.lock{margin:40px 0 8px}
+.scen h2,.lock h2{font-size:28px;margin-bottom:14px}
+.sc{border-radius:20px;padding:20px 22px}
+.sc h3{font-size:18px;margin:0 0 6px}
+.sc p{margin:0}
+.sc.up{background:#fffbf5;border:1px solid rgba(201,153,47,.5)}
+.sc.up h3{color:#8a6a16}
+.sc.dn{background:#efe6dc;border:1px solid var(--line)}
+.sc.dn h3{color:var(--bo)}
+.link{font:italic 500 19px/1.45 Lora,serif;color:var(--ink);margin:18px 0}
+.lk{position:relative;background:var(--ink);color:var(--bg);border-radius:20px;padding:22px;overflow:hidden}
+.lk .ln{display:block;font:600 64px/1 Lora,serif;color:var(--gold)}
+.lk h3{font-size:18px;margin:8px 0 6px;color:var(--bg)}
+.lk p{margin:0 0 14px;color:#d9d0c2;font-size:15px}
+.blur{height:58px;border-radius:10px;background:repeating-linear-gradient(180deg,rgba(246,241,232,.35) 0 9px,transparent 9px 19px);filter:blur(3px);position:relative}
+.bw{position:relative}.lki{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%)}
+.lock .btn{display:inline-block;text-decoration:none;margin-top:4px}
+.lock .note{margin-top:10px}
 </style>
 <main id="res" class="wrap" aria-live="polite">
 <div class="ban"><img id="rimg" alt=""><div><b id="rn"></b><small id="rage"></small><h2 id="rt"></h2></div></div>
@@ -86,6 +104,23 @@ button,input,textarea{font:inherit}
 <p class="intro" id="ri"></p>
 <div id="rs"></div>
 <p class="q" id="rq"></p>
+<section class="scen">
+<h2>Як може піти твій 2027</h2>
+<div class="duo">
+<div class="sc up"><h3>Рік у плюсі</h3><p id="sp"></p></div>
+<div class="sc dn"><h3>Рік у мінусі</h3><p id="sm"></p></div>
+</div>
+<p class="link">Який сценарій увімкнеться, залежить від того, як твоя енергія року поєднається з двома іншими енергіями твого 2027. Вони вже є у твоїй матриці.</p>
+</section>
+<section class="lock">
+<div class="duo">
+<div class="lk"><span class="ln" id="l2"></span><h3>Друга енергія року</h3><p>Працює в тобі паралельно. Може підсилити твій рік, а може тихо його гальмувати.</p><div class="bw"><div class="blur"></div><svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#C9992F"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#C9992F" stroke-width="2.2"/></svg></div></div>
+<div class="lk"><span class="ln" id="l3"></span><h3>Підсумок року</h3><p>Куди тебе виведе 2027, якщо пройдеш його усвідомлено.</p><div class="bw"><div class="blur"></div><svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#C9992F"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#C9992F" stroke-width="2.2"/></svg></div></div>
+</div>
+<p class="link">Розшифровку цих двох енергій і того, як вони поєднуються саме в тебе, я даю особисто, на безкоштовній зустрічі на 30 хвилин.</p>
+<a class="btn" href="https://ig.me/m/julia_coah_sporush" target="_blank" rel="noopener">Хочу знати свої енергії</a>
+<p class="note">Напиши в директ слово НАВІГАТОР, і я підберу тобі час.</p>
+</section>
 </main>
 
 <style>
@@ -130,7 +165,7 @@ footer a{color:var(--bo)}
 <section class="cta" id="cta" hidden>
 <div class="wrap">
 <h2>Це лише одна енергія з&nbsp;твоєї матриці</h2>
-<p>Ти багатогранна, і у 2027 у тобі звучатиме кілька енергій одночасно. Як вони поєднуються саме в тебе, де твій ресурс і що може гальмувати, розберемо разом на безкоштовній консультації на 30 хвилин.</p>
+<p>Ти багатогранна, і у 2027 у тобі звучатиме кілька енергій одночасно. Як вони поєднуються саме в тебе, де твій ресурс і що може гальмувати, розберемо разом на безкоштовній зустрічі на 30 хвилин. Напиши слово, і я підберу тобі час.</p>
 <p>Напиши мені в директ слово:</p>
 <div class="code"><span>НАВІГАТОР</span><button type="button" id="cp">Скопіювати</button></div><br>
 <a class="btn" href="https://ig.me/m/julia_coah_sporush" target="_blank" rel="noopener">Написати Юлі в директ</a>
@@ -139,6 +174,7 @@ footer a{color:var(--bo)}
 <footer>Навігатор 2027 · <a href="https://instagram.com/julia_coah_sporush" target="_blank" rel="noopener">@julia_coah_sporush</a></footer>
 
 <script src="data.js"></script>
+<script src="scen.js"></script>
 <script>
 {
 const T=window.TXT||{};
@@ -146,7 +182,8 @@ const $=id=>document.getElementById(id);
 const f=z=>{while(z>22)z=String(z).split('').reduce((a,c)=>a+ +c,0);return z};
 function calc(d,m,y){const A=f(d),B=f(m),V=f(String(y).split('').reduce((a,c)=>a+ +c,0)),G=f(A+B+V),E=f(A+B),Zh=f(B+V),Z=f(A+G),I=f(V+G);
 const main=[A,E,B,Zh,V,I,G,Z],age=(d===1&&m===1)?2027-y:2026-y,dec=Math.floor(age/10)%8,slot=[0,1,1,2,3,4,5,5,6,7][age%10];
-const a=main[dec],b=main[(dec+1)%8],mm=f(a+b),s2=f(a+mm),s1=f(a+s2),s3=f(s2+mm),s6=f(mm+b),s5=f(mm+s6),s7=f(s6+b);return{age,e:[a,s1,s2,s3,mm,s5,s6,s7][slot]}}
+const seg=dc=>{const a=main[dc],b=main[(dc+1)%8],mm=f(a+b),s2=f(a+mm),s1=f(a+s2),s3=f(s2+mm),s6=f(mm+b),s5=f(mm+s6),s7=f(s6+b);return[a,s1,s2,s3,mm,s5,s6,s7][slot]};
+const e=seg(dec),e2=seg((dec+4)%8);return{age,e,e2,e3:f(e+e2)}}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yrs=n=>{const a=n%100,b=n%10;return a>=11&&a<=14?'років':b===1?'рік':b>=2&&b<=4?'роки':'років'};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -161,7 +198,7 @@ function show(r){const t=T[r.e]||T[22],n=esc(name||'Кохана');
 $('rimg').src=`./e${r.e}.jpg`;$('rn').textContent=r.e;$('rage').textContent=`Твоя енергія 2027 · на початок року тобі ${r.age} ${yrs(r.age)}`;
 $('rt').textContent=cap(t.title);$('ri').innerHTML=t.intro.replace('{n}',n);
 const s=t.secs,c=x=>`<div class="sec"><h3>${x[0]}</h3><p>${x[1]}</p></div>`;$('rs').innerHTML=c(s[0])+`<div class="duo">${c(s[1])+c(s[2])}</div>`+c(s[3])+`<div class="duo">${c(s[4])+c(s[5])}</div>`+c(s[6]);
-$('rq').textContent=t.q;
+$('rq').textContent=t.q;const sc=(window.SCEN||{})[r.e]||['',''];$('sp').textContent=sc[0];$('sm').textContent=sc[1];$('l2').textContent=r.e2;$('l3').textContent=r.e3;
 $('rnote').textContent='';
 $('res').classList.remove('reveal');void $('res').offsetWidth;$('res').classList.add('reveal');$('res').style.display='block';$('wp').style.display='block';$('cta').hidden=false;$('pers').checked=!!name;draw();$('res').scrollIntoView({behavior:'smooth'})}
 function wrap(c,txt,max){const w=txt.split(' '),L=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(c.measureText(t).width>max&&l){L.push(l);l=x}else l=t}if(l)L.push(l);return L}
