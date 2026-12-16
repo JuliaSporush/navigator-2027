@@ -88,6 +88,15 @@ button,input,textarea{font:inherit}
 .sc.up h3{color:#8a6a16}
 .sc.dn{background:#efe6dc;border:1px solid var(--line)}
 .sc.dn h3{color:var(--bo)}
+.sig{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:14px}
+.sig h3{font-size:18px;color:var(--bo);margin:0 0 4px}
+.sig ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.sig li button{width:100%;text-align:start;display:flex;gap:12px;align-items:flex-start;background:#f6efe6;border:1px solid transparent;border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:48px}
+.sig li button i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--bo);display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px;margin-top:1px}
+.sig li button[aria-pressed=true]{border-color:var(--bo);background:#f3e1df}
+.sig li button[aria-pressed=true] i{background:var(--bo)}
+.cnt{margin:12px 0 0;font-weight:700;color:var(--bo)}
+.cnt:empty{display:none}
 .link{font:italic 500 19px/1.45 Lora,serif;color:var(--ink);margin:18px 0}
 .lk{position:relative;background:var(--ink);color:var(--bg);border-radius:20px;padding:22px;overflow:hidden}
 .lk .ln{display:block;font:600 64px/1 Lora,serif;color:var(--gold)}
@@ -110,6 +119,7 @@ button,input,textarea{font:inherit}
 <div class="sc up"><h3>Рік у плюсі</h3><p id="sp"></p></div>
 <div class="sc dn"><h3>Рік у мінусі</h3><p id="sm"></p></div>
 </div>
+<div class="sig"><h3>Як зрозуміти, що рік іде в мінус</h3><p class="note">Познач, що вже впізнаєш у себе:</p><ul id="sg"></ul><p class="cnt" id="sgc"></p></div>
 <p class="link">Який сценарій увімкнеться, залежить від того, як твоя енергія року поєднається з двома іншими енергіями твого 2027. Вони вже є у твоїй матриці.</p>
 </section>
 <section class="lock">
@@ -117,7 +127,7 @@ button,input,textarea{font:inherit}
 <div class="lk"><span class="ln" id="l2"></span><h3>Друга енергія року</h3><p>Працює в тобі паралельно. Може підсилити твій рік, а може тихо його гальмувати.</p><div class="bw"><div class="blur"></div><svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#C9992F"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#C9992F" stroke-width="2.2"/></svg></div></div>
 <div class="lk"><span class="ln" id="l3"></span><h3>Підсумок року</h3><p>Куди тебе виведе 2027, якщо пройдеш його усвідомлено.</p><div class="bw"><div class="blur"></div><svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#C9992F"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#C9992F" stroke-width="2.2"/></svg></div></div>
 </div>
-<p class="link">Розшифровку цих двох енергій і того, як вони поєднуються саме в тебе, я даю особисто, на безкоштовній зустрічі на 30 хвилин.</p>
+<p class="link">Впізнала себе хоча б в одному? Саме з цим ми працюємо на зустрічі: дивимось, яка з твоїх енергій тягне рік у мінус і як повернути його в плюс. Розшифровку цих двох енергій я даю особисто, на безкоштовній зустрічі на 30 хвилин.</p>
 <a class="btn" href="https://ig.me/m/julia_coah_sporush" target="_blank" rel="noopener">Хочу знати свої енергії</a>
 <p class="note">Напиши в директ слово НАВІГАТОР, і я підберу тобі час.</p>
 </section>
@@ -175,6 +185,7 @@ footer a{color:var(--bo)}
 
 <script src="data.js"></script>
 <script src="scen.js"></script>
+<script src="sig.js"></script>
 <script>
 {
 const T=window.TXT||{};
@@ -197,8 +208,8 @@ burst(e.submitter||$('f').querySelector('button'));$('er').textContent='';name=$
 function show(r){const t=T[r.e]||T[22],n=esc(name||'Кохана');
 $('rimg').src=`./e${r.e}.jpg`;$('rn').textContent=r.e;$('rage').textContent=`Твоя енергія 2027 · на початок року тобі ${r.age} ${yrs(r.age)}`;
 $('rt').textContent=cap(t.title);$('ri').innerHTML=t.intro.replace('{n}',n);
-const s=t.secs,c=x=>`<div class="sec"><h3>${x[0]}</h3><p>${x[1]}</p></div>`;$('rs').innerHTML=c(s[0])+`<div class="duo">${c(s[1])+c(s[2])}</div>`+c(s[3])+`<div class="duo">${c(s[4])+c(s[5])}</div>`+c(s[6]);
-$('rq').textContent=t.q;const sc=(window.SCEN||{})[r.e]||['',''];$('sp').textContent=sc[0];$('sm').textContent=sc[1];$('l2').textContent=r.e2;$('l3').textContent=r.e3;
+const s=t.secs,c=x=>`<div class="sec"><h3>${x[0]}</h3><p>${x[1]}</p></div>`;$('rs').innerHTML=c(s[0])+`<div class="duo">${c(s[1])+c(s[2])}</div>`+c(s[3])+`<div class="duo">${c(s[4])+c(s[6])}</div>`;
+$('rq').textContent=t.q;const sc=(window.SCEN||{})[r.e]||['',''];$('sp').textContent=sc[0];$('sm').textContent=sc[1];$('l2').textContent=r.e2;const sg=(window.SIG||{})[r.e]||[];$('sg').innerHTML=sg.map(x=>`<li><button type="button" aria-pressed="false"><i></i><span>${x}</span></button></li>`).join('');$('sgc').textContent='';$('l3').textContent=r.e3;
 $('rnote').textContent='';
 $('res').classList.remove('reveal');void $('res').offsetWidth;$('res').classList.add('reveal');$('res').style.display='block';$('wp').style.display='block';$('cta').hidden=false;$('pers').checked=!!name;draw();$('res').scrollIntoView({behavior:'smooth'})}
 function wrap(c,txt,max){const w=txt.split(' '),L=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(c.measureText(t).width>max&&l){L.push(l);l=x}else l=t}if(l)L.push(l);return L}
@@ -214,6 +225,7 @@ c.fillStyle='#ffffff';c.font='italic 500 78px Lora';const L=wrap(c,'«'+txt+'»'
 if($('pers').checked&&name){c.fillStyle='#E8C66A';c.font='italic 500 56px Lora';c.fillText('— '+name,W/2,y+30)}
 c.shadowBlur=0;c.font='600 30px Manrope';c.fillStyle='rgba(246,241,232,.9)';c.fillText('@julia_coah_sporush',W/2,H-80);
 cv.toBlob(b=>{const u=URL.createObjectURL(b);const el=$('wimg');if(el.dataset.u)URL.revokeObjectURL(el.dataset.u);el.dataset.u=u;el.src=u;window._blob=b},'image/jpeg',.93)}
+$('sg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'✓':'';const n=$('sg').querySelectorAll('[aria-pressed=true]').length;$('sgc').textContent=n?`Ти впізнала ${n} з 3. Твої дві приховані енергії покажуть, звідки це і що з цим робити.`:''});
 $('mk').addEventListener('click',e=>{burst(e.currentTarget);draw()});$('pers').addEventListener('change',draw);
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('НАВІГАТОР');$('cp').textContent='Скопійовано'}catch{$('cp').textContent='Не вийшло'}});
 (async()=>{try{const dl=window.claude&&await claude.use('downloads');if(!dl)return;$('dl').hidden=false;$('dl').addEventListener('click',async()=>{try{await dl.save({filename:'navigator-2027.jpg',data:window._blob})}catch{}})}catch{}})();
