@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Навігатор 2027</title>
+<meta name="claude:search" content="Персональний навігатор 2027 року: жінка вводить дату народження, отримує свою енергію року за матрицею долі з розшифровкою по сферах і створює заставку на телефон зі своїм наміром. Сторінка в кольорах бренду: темний, кремовий, бордо і золото, з фото авторки на фоні матриці і фото природи для кожної енергії.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F1E8;--bg2:#fffbf5;--ink:#1B1613;--soft:#8C8579;--gold:#C9992F;--bo:#7A1F2B;--bo2:#5A1620;--line:rgba(122,31,43,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+i.l,.l{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500}
+.wrap{max-width:780px;margin:0 auto;padding-inline:20px}
+button,input,textarea{font:inherit}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:radial-gradient(#fff3c4,#C9992F);pointer-events:none;z-index:9;animation:sp .9s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal .ban,.reveal .intro,.reveal .sec,.reveal .q{animation:up .7s both}
+.reveal .sec:nth-child(2){animation-delay:.08s}.reveal .duo .sec:nth-child(2){animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--bg);height:100svh;min-height:560px;display:flex;align-items:flex-end;justify-content:center}
+.hero .bb{position:absolute;inset:-40px;background:url(./me.jpg) center/cover;filter:blur(28px) brightness(.45)}
+.hero .pic{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);aspect-ratio:854/1025;background:url(./me.jpg) center top/cover}
+@media(max-width:700px){.hero .pic{width:100%;left:0;transform:none;aspect-ratio:auto}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,22,19,0) 0%,rgba(27,22,19,0) 62%,rgba(27,22,19,.75) 82%,rgba(27,22,19,.95) 100%)}
+.hero .tx{position:relative;z-index:1;width:100%;max-width:640px;padding:0 20px 22px;text-align:center}
+.lead{margin-inline:auto!important}
+.start{background:var(--ink);color:var(--bg);padding:8px 0 56px}
+.start .form{margin:0 auto}
+.hero h1{font-size:clamp(40px,8vw,62px);text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hero h1 i{color:var(--gold);font-weight:500}
+.lead{font-size:17px;max-width:30em;margin:14px 0 0;color:#efe7da;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.form{background:rgba(246,241,232,.06);border:1px solid rgba(201,153,47,.35);border-radius:22px;padding:20px;display:grid;gap:12px;backdrop-filter:blur(10px);max-width:540px}
+.form label{font-size:14px;color:#cfc6b8}
+.form input{width:100%;padding:14px 16px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+.btn{background:var(--bo);color:var(--bg);border:0;border-radius:999px;padding:15px 28px;font-weight:700;font-size:17px;cursor:pointer;min-height:50px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#e6b4a0;font-size:14px;min-height:1em;margin:0}
+</style>
+<header class="hero" role="img" aria-label="Юля Спориш на фоні своєї матриці долі">
+<div class="bb"></div><div class="pic"></div>
+<div class="tx">
+<h1>Твій навігатор<br><i class="l">2027 року</i></h1>
+<p class="lead">Перед тим як планувати новий рік, подивись, яка енергія його веде. Введи дату народження і отримай свій фокус на 2027.</p>
+</div>
+</header>
+<section class="start"><div class="wrap">
+<form class="form" id="f">
+<div class="row">
+<div><label for="nm">Твоє ім'я</label><input id="nm" autocomplete="given-name" placeholder="Наприклад, Оксана"></div>
+<div><label for="bd">Дата народження</label><input id="bd" inputmode="numeric" placeholder="дд.мм.рррр" maxlength="10"></div>
+</div>
+<p class="err" id="er"></p>
+<button class="btn" type="submit">Відкрити мій 2027</button>
+</form>
+</div></section>
+
+<style>
+#res{display:none;padding-block:40px 20px}
+.ban{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;max-height:520px;width:100%;margin-bottom:26px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ban img{width:100%;height:100%;object-fit:cover;display:block}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,22,19,0) 40%,rgba(27,22,19,.8) 100%)}
+.ban div{position:absolute;left:24px;right:24px;bottom:20px;z-index:1}
+.ban b{font:600 96px/0.9 Lora,serif;color:var(--bg);text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.ban small{display:block;color:#e9dfcf;font-size:14px;margin-top:6px}
+.ban h2{font:italic 500 clamp(30px,6vw,42px)/1.1 Lora,serif;margin-top:4px;color:var(--bg)}
+.intro{font-size:18px;margin:0 0 24px}
+.sec{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 0 14px;box-shadow:0 6px 20px rgba(27,22,19,.05)}
+.sec h3{font-size:18px;color:var(--bo);margin:0 0 6px}
+.sec p{margin:0;color:#3a312b}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.q{font:italic 500 24px/1.4 Lora,serif;text-align:center;color:var(--bo);margin:34px auto;max-width:28em}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<main id="res" class="wrap" aria-live="polite">
+<div class="ban"><img id="rimg" alt=""><div><b id="rn"></b><small id="rage"></small><h2 id="rt"></h2></div></div>
+<p class="note" id="rnote"></p>
+<p class="intro" id="ri"></p>
+<div id="rs"></div>
+<p class="q" id="rq"></p>
+</main>
+
+<style>
+#wp{display:none;padding-block:8px 56px}
+#wp h2{font-size:36px;margin-bottom:8px}
+.wpgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start;margin-top:18px}
+@media(max-width:660px){.wpgrid{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:100px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:14px;font-size:16px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0 16px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--bo)}
+.phone{border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(27,22,19,.25);background:var(--bg2);aspect-ratio:9/16;max-width:300px;margin:0 auto}
+.phone img{width:100%;height:100%;display:block}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0;text-align:center}
+.btn2{background:transparent;color:var(--bo);border:1.5px solid var(--bo);border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:48px;margin-top:10px}
+</style>
+<section id="wp" class="wrap">
+<h2>Твоя заставка на 2027</h2>
+<p>Напиши перше, що хочеш втілити цього року. Ми покладемо це на заставку для телефона, щоб ти щодня бачила свій фокус.</p>
+<div class="wpgrid">
+<div>
+<label for="intent" class="note">Перше, що я хочу втілити у 2027…</label>
+<textarea id="intent" maxlength="110" placeholder="Наприклад: запустити свою справу і не чекати ідеального моменту"></textarea>
+<label class="chk"><input type="checkbox" id="pers" checked> Персоналізувати</label>
+<button class="btn" id="mk" type="button">Створити заставку</button>
+<button class="btn2" id="dl" type="button" hidden>Завантажити</button>
+</div>
+<div><div class="phone"><img id="wimg" alt="Заставка на телефон"></div><p class="hint">Натисни на картинку й утримуй, щоб зберегти її в галерею.</p></div>
+</div>
+</section>
+
+<style>
+.cta{background:var(--bo);color:var(--bg);padding:60px 0}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(32px,6vw,46px);margin-bottom:14px}
+.cta p{max-width:36em;color:#f0e2d6}
+.code{display:inline-flex;gap:10px;align-items:center;border:1.5px solid var(--gold);border-radius:12px;padding:8px 8px 8px 16px;margin:6px 0 24px;font-weight:700;letter-spacing:.06em;color:var(--bg)}
+.code button{background:var(--gold);color:var(--ink);border:0;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.cta a.btn{display:inline-block;text-decoration:none;background:var(--bg);color:var(--bo)}
+footer{text-align:center;padding:26px 16px 34px;font-size:14px;color:var(--soft)}
+footer a{color:var(--bo)}
+</style>
+<section class="cta" id="cta" hidden>
+<div class="wrap">
+<h2>Це лише одна енергія з&nbsp;твоєї матриці</h2>
+<p>Ти багатогранна, і у 2027 у тобі звучатиме кілька енергій одночасно. Як вони поєднуються саме в тебе, де твій ресурс і що може гальмувати, розберемо разом на безкоштовній консультації на 30 хвилин.</p>
+<p>Напиши мені в директ слово:</p>
+<div class="code"><span>НАВІГАТОР</span><button type="button" id="cp">Скопіювати</button></div><br>
+<a class="btn" href="https://ig.me/m/julia_coah_sporush" target="_blank" rel="noopener">Написати Юлі в директ</a>
+</div>
+</section>
+<footer>Навігатор 2027 · <a href="https://instagram.com/julia_coah_sporush" target="_blank" rel="noopener">@julia_coah_sporush</a></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const T=window.TXT||{};
+const $=id=>document.getElementById(id);
+const f=z=>{while(z>22)z=String(z).split('').reduce((a,c)=>a+ +c,0);return z};
+function calc(d,m,y){const A=f(d),B=f(m),V=f(String(y).split('').reduce((a,c)=>a+ +c,0)),G=f(A+B+V),E=f(A+B),Zh=f(B+V),Z=f(A+G),I=f(V+G);
+const main=[A,E,B,Zh,V,I,G,Z],age=(d===1&&m===1)?2027-y:2026-y,dec=Math.floor(age/10)%8,slot=[0,1,1,2,3,4,5,5,6,7][age%10];
+const a=main[dec],b=main[(dec+1)%8],mm=f(a+b),s2=f(a+mm),s1=f(a+s2),s3=f(s2+mm),s6=f(mm+b),s5=f(mm+s6),s7=f(s6+b);return{age,e:[a,s1,s2,s3,mm,s5,s6,s7][slot]}}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yrs=n=>{const a=n%100,b=n%10;return a>=11&&a<=14?'років':b===1?'рік':b>=2&&b<=4?'роки':'років'};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const burst=el=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<18;i++){const p=document.createElement('span');p.className='spark';const a=Math.random()*6.28,d=40+Math.random()*70;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),950)}};
+let cur=null,name='';const imgs={};
+function photo(n){if(!imgs[n]){imgs[n]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`./e${n}.jpg`})}return imgs[n]}
+$('bd').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'.'+v.slice(2,4)+'.'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'.'+v.slice(2);e.target.value=v});
+$('f').addEventListener('submit',e=>{e.preventDefault();const p=$('bd').value.split('.').map(Number);const [d,m,y]=p;
+const dt=new Date(y,m-1,d);if(p.length!==3||!y||y<1920||y>2026||dt.getDate()!==d||dt.getMonth()!==m-1){$('er').textContent='Перевір дату: потрібен формат дд.мм.рррр';return}
+burst(e.submitter||$('f').querySelector('button'));$('er').textContent='';name=$('nm').value.trim();name=name?cap(name):'';const r=calc(d,m,y);cur=r.e;show(r)});
+function show(r){const t=T[r.e]||T[22],n=esc(name||'Кохана');
+$('rimg').src=`./e${r.e}.jpg`;$('rn').textContent=r.e;$('rage').textContent=`Твоя енергія 2027 · на початок року тобі ${r.age} ${yrs(r.age)}`;
+$('rt').textContent=cap(t.title);$('ri').innerHTML=t.intro.replace('{n}',n);
+const s=t.secs,c=x=>`<div class="sec"><h3>${x[0]}</h3><p>${x[1]}</p></div>`;$('rs').innerHTML=c(s[0])+`<div class="duo">${c(s[1])+c(s[2])}</div>`+c(s[3])+`<div class="duo">${c(s[4])+c(s[5])}</div>`+c(s[6]);
+$('rq').textContent=t.q;
+$('rnote').textContent='';
+$('res').classList.remove('reveal');void $('res').offsetWidth;$('res').classList.add('reveal');$('res').style.display='block';$('wp').style.display='block';$('cta').hidden=false;$('pers').checked=!!name;draw();$('res').scrollIntoView({behavior:'smooth'})}
+function wrap(c,txt,max){const w=txt.split(' '),L=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(c.measureText(t).width>max&&l){L.push(l);l=x}else l=t}if(l)L.push(l);return L}
+async function draw(){if(cur==null)return;await document.fonts.ready;const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+const im=await photo(cur);if(im)c.drawImage(im,0,0,W,H);else{c.fillStyle='#0b1230';c.fillRect(0,0,W,H)}
+let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(27,22,19,.4)');g.addColorStop(.28,'rgba(27,22,19,0)');g.addColorStop(.55,'rgba(27,22,19,.05)');g.addColorStop(1,'rgba(27,22,19,.6)');c.fillStyle=g;c.fillRect(0,0,W,H);
+const t=T[cur]||T[22];c.textAlign='center';c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=26;
+c.fillStyle='#F6F1E8';c.font='800 44px Manrope';c.fillText('МІЙ 2027',W/2,250);
+c.fillStyle='#F6F1E8';c.font='italic 500 88px Lora';const TL=wrap(c,cap(t.title),W-200);let ty=360;for(const l of TL){c.fillText(l,W/2,ty);ty+=96}
+const txt=$('intent').value.trim()||'Я дозволяю собі новий початок';
+c.fillStyle='#F6F1E8';c.font='700 36px Manrope';let y=1180;c.fillText('Я обираю',W/2,y);y+=110;
+c.fillStyle='#ffffff';c.font='italic 500 78px Lora';const L=wrap(c,'«'+txt+'»',W-170);for(const l of L){c.fillText(l,W/2,y);y+=96}
+if($('pers').checked&&name){c.fillStyle='#E8C66A';c.font='italic 500 56px Lora';c.fillText('— '+name,W/2,y+30)}
+c.shadowBlur=0;c.font='600 30px Manrope';c.fillStyle='rgba(246,241,232,.9)';c.fillText('@julia_coah_sporush',W/2,H-80);
+cv.toBlob(b=>{const u=URL.createObjectURL(b);const el=$('wimg');if(el.dataset.u)URL.revokeObjectURL(el.dataset.u);el.dataset.u=u;el.src=u;window._blob=b},'image/jpeg',.93)}
+$('mk').addEventListener('click',e=>{burst(e.currentTarget);draw()});$('pers').addEventListener('change',draw);
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('НАВІГАТОР');$('cp').textContent='Скопійовано'}catch{$('cp').textContent='Не вийшло'}});
+(async()=>{try{const dl=window.claude&&await claude.use('downloads');if(!dl)return;$('dl').hidden=false;$('dl').addEventListener('click',async()=>{try{await dl.save({filename:'navigator-2027.jpg',data:window._blob})}catch{}})}catch{}})();
+}
+</script>
+</body>
+</html>
